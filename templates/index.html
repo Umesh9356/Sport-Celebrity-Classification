@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Upload a portrait and identify the celebrity with a HOG and Logistic Regression model." />
+  <title>Celebrity Vision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="tag">AI · VISION</div>
+      <h1>Celebrity<span>Upload a portrait. Meet the prediction.</span></h1>
+      <p class="intro">A lightweight face classifier trained on HOG features and Logistic Regression.</p>
+    </header>
+
+    <section class="workspace" aria-label="Celebrity image classifier">
+      <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose an image">
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </div>
+        <p class="drop-label">Drag & drop your image here</p>
+        <p class="drop-sub">or <span id="browse-link">browse to upload</span> · JPG, PNG, WEBP · max 10 MB</p>
+      </div>
+
+      <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/gif" />
+
+      <div id="preview-wrap" class="preview-wrap" aria-live="polite">
+        <img id="preview-img" src="" alt="Selected image preview" />
+        <div class="preview-badge" id="file-name-badge"></div>
+        <button class="remove-btn" id="remove-btn" type="button" title="Remove selected image" aria-label="Remove selected image">×</button>
+      </div>
+
+      <button id="upload-btn" type="button" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        Classify image
+      </button>
+
+      <div class="error-msg" id="error-msg" role="alert"></div>
+
+      <section id="result-box" class="result-box" aria-live="polite">
+        <div class="result-header">Classification result</div>
+        <div class="result-label" id="result-label">—</div>
+        <div class="confidence-row">
+          <span class="conf-label">confidence</span>
+          <div class="conf-bar-bg" aria-hidden="true"><div class="conf-bar-fill" id="conf-bar"></div></div>
+          <span class="conf-val" id="conf-val">—</span>
+        </div>
+        <p class="result-note" id="result-note"></p>
+        <div class="predictions-list" id="predictions-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>HOG FEATURES · LOGISTIC REGRESSION · FLASK</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
